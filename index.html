@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  color:white;
+}
+
+h1{
+  font-size:28px;
+  z-index:2;
+}
+
+button{
+  padding:12px 24px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:10px;
+  z-index:2;
+}
+
+#si{
+  background-color:white;
+  color:#ff4e8a;
+}
+
+#no{
+  background-color:#ff1e56;
+  color:white;
+  position:absolute;
+}
+
+/* Corazones */
+.heart{
+  position:absolute;
+  color:rgba(255,255,255,0.8);
+  animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+  0%{
+    transform:translateY(100vh) scale(0.5);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-10vh) scale(1.2);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<h1>Jordleth 💖<br>¿Quieres ser mi San Valentín? 🌹</h1>
+
+<div>
+  <button id="si" onclick="aceptar()">Sí ❤️</button>
+  <button id="no" onmouseover="mover()">No 😅</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_5b8f2d21a5.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function aceptar(){
+  document.body.innerHTML = `
+  <h1>Sabía que dirías que sí, Jordleth 😍💘</h1>
+  <p>Este San Valentín será especial porque es contigo 💕</p>
+  `;
+}
+
+function mover(){
+  let boton = document.getElementById("no");
+  boton.style.top = Math.random()*80 + "%";
+  boton.style.left = Math.random()*80 + "%";
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
